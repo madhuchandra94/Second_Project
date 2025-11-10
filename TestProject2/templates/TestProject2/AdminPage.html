@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title  %} Admin Page {% endblock %}
+{% block extra_css %}
+    <link rel='stylesheet' href="{% static "css/admin.css" %}"/>
+{% endblock %}
+{% block content %}
+    {% if data %}
+        <h2> Data Record </h2>
+        <table class="table table-bordered table-hover table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th scope = 'col'>ID</th>
+                    <th scope = 'col'>Name</th>
+                    <th scope = 'col'>Email</th>
+                    <th scope = 'col'>Password</th>
+                    <th scope = 'col'>Status</th>
+                    <th scope = 'col'>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rec in data %}
+                    <tr>
+                        <td>{{rec.id}}</td>
+                        <td>{{rec.Name}}</td>
+                        <td>{{rec.Email}}</td>
+                        <td>{{rec.Password}}</td>
+                        <td>{% if rec.is_active %}Activate{% else %}Deactivate{% endif %}</td>
+                        <td>
+                            {% if rec.is_active %}
+                            <a href="{% url 'deactivate_user' rec.id %}" class='btn btn-danger btn-sm'>Deactivate</a>
+                            {% else %}
+                            <a href = "{% url 'activate_user' rec.id %}" class="btn btn-success btn-sm">Activate</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center">No Records Available</td>
+                        </tr>
+                {% endfor %}
+                    
+            </tbody>
+        </table>
+        {% else %}
+            <div class="alert alert-warning mt-3"> No Data Found!</div>
+    {% endif%}
+
+    {% comment %} Paginator logic imported by Bootstrap {% endcomment %}
+    <nav aria-label="...">
+        <ul class="pagination justify-content-center">
+
+            <!--First Page -->
+            {% if data.has_previous %}
+            <li class="page-item ">
+                <a class="page-link" href="?page=1" tabindex="-1">First</a>
+            </li>
+            
+            <!--Previous Page-->
+            <li class="page-item ">
+                <a class="page-link" href="?page={{data.previous_page_number}}" tabindex="-1">Previous</a>
+            </li>
+            {% endif %}
+            
+            {% for n in totalPageList %}
+            <li class="page-item {% if data.number == n %}active{% endif %}"><a class="page-link" href="?page={{n}}">{{n}}</a></li>
+            {% endfor %}
+            
+           
+
+            {% if data.has_next %}
+            <li class="page-item ">
+                <a class="page-link" href="?page={{data.next_page_number}}">Next</a>
+            </li>
+             <li class="page-item ">
+                <a class="page-link" href="?page={{lastPage}}">Last</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endblock%}

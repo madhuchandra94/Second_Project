@@ -1,0 +1,15 @@
+/* signup.css */
+
+
+.card {
+    border-radius: 1rem;
+}
+
+.card-header h4 {
+    margin: 0;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    border-radius: 0.5rem !important;
+}
